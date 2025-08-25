@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Calculations - 3D Interactive Simulations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            overflow: hidden;
+            color: white;
+        }
+
+        #container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #ui-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-width: 300px;
+            z-index: 1000;
+        }
+
+        #simulation-selector {
+            margin-bottom: 20px;
+        }
+
+        #simulation-selector select {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+        }
+
+        #simulation-selector select option {
+            background: #2a2a2a;
+            color: white;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .control-group input[type="range"] {
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .control-group .value-display {
+            text-align: right;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        #info-panel {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 300px;
+        }
+
+        #stats {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 2000;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #fff;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="canvas-container"></div>
+        
+        <div id="ui-panel">
+            <h2>Physics Simulations</h2>
+            
+            <div id="simulation-selector">
+                <label for="simulation-select">Choose Simulation:</label>
+                <select id="simulation-select">
+                    <option value="projectile">Projectile Motion</option>
+                    <option value="pendulum">Simple Pendulum</option>
+                    <option value="springs">Spring System</option>
+                    <option value="waves">Wave Propagation</option>
+                    <option value="particles">Particle System</option>
+                    <option value="collision">Collision Dynamics</option>
+                    <option value="gravity">Gravitational Field</option>
+                    <option value="electromagnetic">Electromagnetic Field</option>
+                </select>
+            </div>
+
+            <div id="controls-container">
+                <!-- Dynamic controls will be inserted here -->
+            </div>
+
+            <div class="button-group">
+                <button class="btn" id="play-pause">Play</button>
+                <button class="btn" id="reset">Reset</button>
+                <button class="btn" id="export">Export</button>
+            </div>
+        </div>
+
+        <div id="info-panel">
+            <h3>Simulation Info</h3>
+            <div id="simulation-info">
+                <p>Select a simulation to see details</p>
+            </div>
+        </div>
+
+        <div id="stats"></div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Loading Physics Engine...</p>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
